@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Asociación de Desarrollo Económico y Social para San Salvador</title>
+
+  <!-- Fuente y íconos -->
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <script src="https://kit.fontawesome.com/a2d6c84c2b.js" crossorigin="anonymous"></script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Open Sans', sans-serif;
+      background-color: #f7f8fa;
+      color: #333;
+    }
+
+    /* Header */
+    header {
+      background-color: #1f3c88;
+      color: white;
+      padding: 20px;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.6em;
+      font-weight: 600;
+    }
+
+    /* Nav */
+    nav {
+      display: flex;
+      justify-content: center;
+      background-color: #2e2e2e;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: white;
+      padding: 15px 20px;
+      text-decoration: none;
+      text-transform: uppercase;
+      font-size: 0.9em;
+      transition: background-color 0.3s;
+    }
+
+    nav a:hover {
+      background-color: #1f3c88;
+    }
+
+    /* Hero / Inicio */
+    #inicio {
+      background: linear-gradient(rgba(31,60,136,0.7), rgba(31,60,136,0.7)),
+        url('https://images.unsplash.com/photo-1556761175-4b46a572b786?auto=format&fit=crop&w=1600&q=60') center/cover no-repeat;
+      color: white;
+      text-align: center;
+      padding: 140px 20px;
+    }
+
+    #inicio h2 {
+      font-size: 2.5em;
+      margin-bottom: 15px;
+      animation: fadeInUp 1s ease-in-out;
+    }
+
+    #inicio p {
+      max-width: 700px;
+      margin: 0 auto;
+      font-size: 1.1em;
+      animation: fadeInUp 1.5s ease-in-out;
+    }
+
+    /* General sections */
+    section {
+      padding: 60px 20px;
+      max-width: 1100px;
+      margin: 30px auto;
+      background-color: white;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.7s ease-out;
+    }
+
+    section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    h2 {
+      color: #1f3c88;
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    p, li {
+      line-height: 1.6;
+    }
+
+    /* Socios */
+    .socios img {
+      width: 120px;
+      margin: 15px;
+      vertical-align: middle;
+      filter: grayscale(100%);
+      transition: filter 0.3s;
+    }
+
+    .socios img:hover {
+      filter: grayscale(0%);
+    }
+
+    /* Proyectos */
+    .proyecto {
+      background-color: #f0f4ff;
+      padding: 15px 20px;
+      border-left: 5px solid #1f3c88;
+      margin: 15px 0;
+      border-radius: 6px;
+      transition: transform 0.3s;
+    }
+
+    .proyecto:hover {
+      transform: translateX(5px);
+    }
+
+    /* Contacto */
+    form {
+      display: flex;
+      flex-direction: column;
+      max-width: 500px;
+      margin: auto;
+    }
+
+    input, textarea {
+      margin: 10px 0;
+      padding: 12px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 1em;
+    }
+
+    button {
+      background-color: #1f3c88;
+      color: white;
+      padding: 12px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 1em;
+      transition: background-color 0.3s;
+    }
+
+    button:hover {
+      background-color: #162e68;
+    }
+
+    /* Footer */
+    footer {
+      background-color: #2e2e2e;
+      color: white;
+      text-align: center;
+      padding: 30px 20px;
+      font-size: 0.9em;
+    }
+
+    footer i {
+      margin: 0 10px;
+      cursor: pointer;
+      transition: color 0.3s;
+    }
+
+    footer i:hover {
+      color: #1f3c88;
+    }
+
+    /* Animations */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 600px) {
+      #inicio h2 { font-size: 1.8em; }
+      nav a { padding: 10px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Asociación de Desarrollo Económico y Social para San Salvador</h1>
+  </header>
+
+  <nav>
+    <a href="#inicio"><i class="fas fa-home"></i> Inicio</a>
+    <a href="#quienes"><i class="fas fa-users"></i> Quiénes Somos</a>
+    <a href="#socios"><i class="fas fa-handshake"></i> Nuestros Socios</a>
+    <a href="#proyectos"><i class="fas fa-lightbulb"></i> Proyectos</a>
+    <a href="#contacto"><i class="fas fa-envelope"></i> Contáctanos</a>
+  </nav>
+
+  <section id="inicio" class="visible">
+    <h2>Impulsando el desarrollo sostenible en San Salvador</h2>
+    <p>Promovemos el crecimiento económico y social a través de proyectos comunitarios, alianzas estratégicas y participación ciudadana para un futuro más próspero e inclusivo.</p>
+  </section>
+
+  <section id="quienes">
+    <h2>Quiénes Somos</h2>
+    <p>Somos una organización sin fines de lucro dedicada a fortalecer el desarrollo social y económico en las comunidades de San Salvador. Trabajamos con sectores públicos, privados y comunitarios para generar oportunidades sostenibles y mejorar la calidad de vida de las personas.</p>
+
+    <h3>Misión</h3>
+    <p>Promover el desarrollo económico y social mediante la ejecución de proyectos innovadores que impulsen la educación, el emprendimiento y la sostenibilidad ambiental.</p>
+
+    <h3>Visión</h3>
+    <p>Ser una organización referente en El Salvador en la creación de comunidades resilientes, sostenibles e inclusivas.</p>
+  </section>
+
+  <section id="socios" class="socios">
+    <h2>Nuestros Socios</h2>
+    <p>Colaboramos con instituciones nacionales e internacionales comprometidas con el bienestar social y el desarrollo sostenible.</p>
+    <p>
+      <img src="https://upload.wikimedia.org/wikipedia/commons/a/a7/UNDP_logo.svg" alt="PNUD" />
+      <img src="https://upload.wikimedia.org/wikipedia/commons/f/f9/World_Bank_logo.svg" alt="Banco Mundial" />
+      <img src="https://upload.wikimedia.org/wikipedia/commons/2/2c/USAID-Identity.svg" alt="USAID" />
+    </p>
+  </section>
+
+  <section id="proyectos">
+    <h2>Proyectos</h2>
+    <div class="proyecto">
+      <h3><i class="fas fa-seedling"></i> Comunidades Verdes</h3>
+      <p>Fomentamos la reforestación urbana y la educación ambiental para reducir el impacto del cambio climático en barrios y comunidades.</p>
+    </div>
+    <div class="proyecto">
+      <h3><i class="fas fa-briefcase"></i> Proyecto Emprende</h3>
+      <p>Apoyamos a microemprendedores con capacitación, asesoría financiera y acceso a microcréditos sostenibles.</p>
+    </div>
+    <div class="proyecto">
+      <h3><i class="fas fa-laptop-code"></i> Educación Digital</h3>
+      <p>Brindamos formación tecnológica a jóvenes y mujeres en situación vulnerable para ampliar sus oportunidades laborales.</p>
+    </div>
+  </section>
+
+  <section id="contacto">
+    <h2>Contáctanos</h2>
+    <form action="mailto:josedavidferrufino@gmail.com" method="post" enctype="text/plain">
+      <input type="text" name="nombre" placeholder="Tu nombre" required>
+      <input type="email" name="email" placeholder="Tu correo electrónico" required>
+      <textarea name="mensaje" rows="5" placeholder="Escribe tu mensaje aquí..." required></textarea>
+      <button type="submit"><i class="fas fa-paper-plane"></i> Enviar mensaje</button>
+    </form>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 Asociación de Desarrollo Económico y Social para San Salvador</p>
+    <div>
+      <i class="fab fa-facebook"></i>
+      <i class="fab fa-instagram"></i>
+      <i class="fab fa-linkedin"></i>
+      <i class="fab fa-twitter"></i>
+    </div>
+  </footer>
+
+  <script>
+    // Animación de aparición al hacer scroll
+    const sections = document.querySelectorAll("section");
+    const revealOnScroll = () => {
+      const triggerBottom = window.innerHeight * 0.9;
+      sections.forEach(sec => {
+        const secTop = sec.getBoundingClientRect().top;
+        if (secTop < triggerBottom) sec.classList.add("visible");
+      });
+    };
+    window.addEventListener("scroll", revealOnScroll);
+    revealOnScroll();
+  </script>
+</body>
+</html>
